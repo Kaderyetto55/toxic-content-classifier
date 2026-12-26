@@ -4,6 +4,8 @@
 
 It scores comments for toxicity, shows which words drove each score, and measures where it goes wrong. The most useful result is a failure: it learned that US politics is toxic.
 
+**[Try it live](https://kaderyetto55.github.io/toxic-content-classifier/)**
+
 ![The web page scoring a comment, with the bias test and threshold slider](preview.png)
 
 ## What it found
@@ -42,7 +44,7 @@ Where the line sits is a policy choice. Flagging at 40% instead of 50% catches 9
 
 ## Open the web page
 
-Download the repository and open `docs/index.html`. There is nothing to install. The trained model runs in the browser, and what you type is never sent anywhere.
+[Open it online](https://kaderyetto55.github.io/toxic-content-classifier/), or download the repository and open `docs/index.html`. There is nothing to install. The trained model runs in the browser, and what you type is never sent anywhere.
 
 ## Run it yourself
 
@@ -89,4 +91,4 @@ Data: [Surge AI toxicity dataset](https://github.com/surge-ai/toxicity), MIT. Se
 
 Fonts: Hepta Slab and Instrument Sans, SIL Open Font License. See `docs/fonts/LICENSE.txt`. The look is shared with my other project, [Brief Candle](https://github.com/Kaderyetto55/brief-candle).
 
-Built by Abdoul Kader Camara, Security Operations & Threat Intelligence Professional.
+Built by Abdoul Kader Camara

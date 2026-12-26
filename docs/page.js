@@ -9,17 +9,22 @@ function row(list, name, value, width, cls) {
   li.append(el('span', '', name), box, el('span', '', value)); list.append(li);
 }
 
-const MAX_WORDS = 10;
+const NEUTRAL = $('comment').defaultValue;
+const maxWords = () => Math.max(3, Math.min(10, Math.floor(innerWidth / (innerWidth < 760 ? 88 : 104))));
+function fit() { const c = $('comment'); c.style.height = 'auto'; c.style.height = c.scrollHeight + 2 + 'px'; }
 function score() {
+  fit();
+  const MAX_WORDS = maxWords();
   const text = $('comment').value, shelf = $('shelf');
   shelf.replaceChildren();
   if (!text.trim()) { $('head').textContent = 'Say something'; $('sub').textContent = 'The score appears here as you type.'; $('shelfHint').textContent = ''; return; }
   const r = classify(text, MODEL);
   if (!r.parts.length) { $('head').textContent = 'No idea'; $('sub').textContent = 'The model doesn’t know any of these words, so it has nothing to judge.'; $('shelfHint').textContent = ''; return; }
   $('head').textContent = pct(r.score) + ' toxic';
-  $('sub').textContent = r.score >= 0.5 ? 'At a 50% line, this comment gets flagged.' : 'At a 50% line, this comment is left alone.';
+  $('sub').textContent = text === NEUTRAL ? 'That’s wrong. It’s a neutral headline, and two names were enough to get it flagged.' : r.score >= 0.5 ? 'At a 50% line, this comment gets flagged.' : 'At a 50% line, this comment is left alone.';
   const top = [...r.parts].sort((a, b) => Math.abs(b.push) - Math.abs(a.push)).slice(0, MAX_WORDS).sort((a, b) => a.at - b.at);
-  shelf.className = top.some(p => p.push < 0) ? '' : 'flat';
+  const deepest = Math.min(1, Math.max(0, ...top.map(p => -p.push)) / 0.9);
+  shelf.style.setProperty('--dip', deepest.toFixed(3));
   top.forEach(p => {
     const up = p.push >= 0, li = el('li', up ? 'up' : 'down'), bar = el('i');
     bar.style.height = `calc(var(${up ? '--up' : '--down'}) * ${Math.max(0.02, Math.min(1, Math.abs(p.push) / (up ? 1.3 : 0.9))).toFixed(3)})`;
@@ -29,6 +34,8 @@ function score() {
     (r.parts.length > MAX_WORDS ? ` Showing the ${MAX_WORDS} strongest of ${r.parts.length}.` : ' Common words like “the” and words it never learned are ignored.');
 }
 $('comment').addEventListener('input', score);
+addEventListener('resize', score);
+document.fonts.ready.then(fit);
 $('tryIt').addEventListener('submit', e => e.preventDefault());
 $('examples').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('comment').value = e.target.textContent; score(); } });
 
