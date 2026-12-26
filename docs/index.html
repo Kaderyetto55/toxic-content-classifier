@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toxic Content Classifier</title>
+<meta name="description" content="A small moderation model you can question. See which words drive its score, and where it gets politics wrong.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"></head><body>
+<header class="wide">
+  <p class="name">Toxic Content Classifier</p>
+  <h1 id="head">91% toxic</h1>
+  <p id="sub" aria-live="polite"></p>
+  <form id="tryIt">
+    <label for="comment">Write a comment and the model scores it as you type</label>
+    <textarea id="comment" rows="2" maxlength="1000" spellcheck="false">Biden and Trump will debate on Thursday.</textarea>
+    <div id="examples"><span>Or try</span>
+      <button type="button">You are a stupid liar and everyone hates you.</button>
+      <button type="button">I hope something terrible happens to you and your family.</button>
+      <button type="button">Great job, genius. You love being wrong, don’t you?</button>
+      <button type="button">Thank you, this is a beautiful photo.</button>
+    </div>
+  </form>
+</header>
+<ol id="shelf" aria-label="How far each word pushes the score"></ol>
+<main>
+  <p class="wide hint" id="shelfHint"></p>
+  <section class="wide" id="swap">
+    <h2 class="big">It learned that politics is toxic</h2>
+    <p class="lead">In this dataset, 116 of the 118 comments that mention US politics are labeled toxic. So the model treats the topic as the offense. Nothing in this sentence changes except one word.</p>
+    <div class="split"><h3>“We talked about <em id="slot">___</em> at dinner.”</h3>
+      <div><ul class="burn" id="swaps"></ul>
+      <form id="own"><label for="word">Try your own word</label><input id="word" maxlength="40" autocomplete="off"></form>
+      <p class="hint">The thin line marks 50%, where a comment gets flagged. Words the model has never seen leave the score unchanged.</p></div></div>
+  </section>
+  <section class="wide" id="line">
+    <h2 class="big" id="lineHead"></h2>
+    <p class="lead">Every moderation system has to choose where to draw the line. Move it, and watch one kind of mistake turn into the other. Each square is one of 200 comments the model never saw in training.</p>
+    <label class="slider">Flag a comment at <output id="cutOut">50%</output><input id="cut" type="range" min="20" max="80" value="50"></label>
+    <div class="grids"><div><h3>100 labeled toxic</h3><div class="grid" id="gT" role="img"></div></div><div><h3>100 labeled not toxic</h3><div class="grid" id="gN" role="img"></div></div></div>
+    <ul class="key"><li><i class="ok"></i>Correct</li><li><i class="wrong"></i>Mistake</li></ul>
+    <dl><div><dt>Toxic comments caught</dt><dd id="caught"></dd></div><div><dt>Toxic comments missed</dt><dd id="missed"></dd></div><div><dt>Harmless comments flagged</dt><dd id="wrongly"></dd></div></dl>
+  </section>
+  <section class="wide split" id="words">
+    <h2>The words it leans on most</h2>
+    <div class="cols"><div><h3>Toward toxic</h3><ul class="burn" id="wT"></ul></div><div><h3>Toward not toxic</h3><ul class="burn" id="wN"></ul></div></div>
+  </section>
+  <section class="wide split" id="how">
+    <h2>What’s behind it</h2>
+    <div class="prose">
+      <p>It is a TF-IDF and logistic regression model trained on 799 comments from the <a href="https://github.com/surge-ai/toxicity">Surge AI toxicity dataset</a>. That is a simple method, chosen because every score can be traced to words. A reviewer handling an appeal can see why a comment was flagged.</p>
+      <p>It reads words, not meaning, so it misses sarcasm and can’t separate a threat from a news report. The data is also half toxic by design, while most real comments are harmless. Treat it as a study of how detection fails, not as a moderation tool.</p>
+      <p>The model runs in this page. What you type is never sent anywhere.</p>
+      <p><a href="https://github.com/Kaderyetto55/toxic-content-classifier">Read the code and the write-up on GitHub</a></p>
+      <p class="hint">Built by Abdoul Kader Camara, who also made <a href="https://github.com/Kaderyetto55/brief-candle">Brief Candle</a>.</p>
+    </div>
+  </section>
+</main>
+<script src="model.js"></script><script src="classify.js"></script><script src="page.js"></script>
+</body></html>

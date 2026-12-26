@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.zip
+*.joblib
+X_*.csv
+y_*.csv
+word_weights.csv
