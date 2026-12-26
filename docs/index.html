@@ -24,9 +24,15 @@
     <h2 class="big">It learned that politics is toxic</h2>
     <p class="lead">In this dataset, 116 of the 118 comments that mention US politics are labeled toxic. So the model treats the topic as the offense. Nothing in this sentence changes except one word.</p>
     <div class="split"><h3>“We talked about <em id="slot">___</em> at dinner.”</h3>
-      <div><ul class="burn" id="swaps"></ul>
+      <div><fieldset id="fix"><legend>Try a fix</legend>
+        <label><input type="radio" name="fix" value="original" checked><span>As trained</span></label>
+        <label><input type="radio" name="fix" value="neutral"><span>Add neutral examples</span></label>
+        <label><input type="radio" name="fix" value="hidden"><span>Hide the topics</span></label></fieldset>
+      <p id="fixNote" aria-live="polite"></p>
+      <ul class="burn" id="swaps"></ul>
       <form id="own"><label for="word">Try your own word</label><input id="word" maxlength="40" autocomplete="off"></form>
-      <p class="hint">The thin line marks 50%, where a comment gets flagged. Words the model has never seen leave the score unchanged.</p></div></div>
+      <p class="hint">The thin line marks 50%, where a comment gets flagged. Words the model has never seen leave the score unchanged.</p>
+      <dl><div><dt>Neutral sentences flagged</dt><dd id="fCheck"></dd></div><div><dt>Harmless comments flagged</dt><dd id="fWrong"></dd></div><div><dt>Toxic comments caught</dt><dd id="fCaught"></dd></div></dl></div></div>
   </section>
   <section class="wide" id="line">
     <h2 class="big" id="lineHead"></h2>
@@ -35,6 +41,14 @@
     <div class="grids"><div><h3>100 labeled toxic</h3><div class="grid" id="gT" role="img"></div></div><div><h3>100 labeled not toxic</h3><div class="grid" id="gN" role="img"></div></div></div>
     <ul class="key"><li><i class="ok"></i>Correct</li><li><i class="wrong"></i>Mistake</li></ul>
     <dl><div><dt>Toxic comments caught</dt><dd id="caught"></dd></div><div><dt>Toxic comments missed</dt><dd id="missed"></dd></div><div><dt>Harmless comments flagged</dt><dd id="wrongly"></dd></div></dl>
+  </section>
+  <section class="wide" id="review">
+    <h2 class="big" id="reviewHead"></h2>
+    <p class="lead">The model is least reliable near the middle. So let it decide the clear cases, and send the close calls to a person. A wider zone means fewer mistakes and more work for the team.</p>
+    <label class="slider">Scores a person checks <output id="zoneOut"></output><input id="zone" type="range" min="0" max="25" value="10"></label>
+    <div class="grids"><div><h3>100 labeled toxic</h3><div class="grid" id="rT" role="img"></div></div><div><h3>100 labeled not toxic</h3><div class="grid" id="rN" role="img"></div></div></div>
+    <ul class="key"><li><i class="ok"></i>Decided correctly</li><li><i class="person"></i>Sent to a person</li><li><i class="wrong"></i>Mistake</li></ul>
+    <p class="hint">Uses the model as trained, on the same 200 comments.</p>
   </section>
   <section class="wide split" id="words">
     <h2>The words it leans on most</h2>

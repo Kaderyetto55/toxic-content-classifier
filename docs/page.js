@@ -39,15 +39,24 @@ document.fonts.ready.then(fit);
 $('tryIt').addEventListener('submit', e => e.preventDefault());
 $('examples').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') { $('comment').value = e.target.textContent; score(); } });
 
+const NOTES = {
+  original: 'This is the model as it learned from the data. The debate headline at the top scores 91%.',
+  neutral: 'Retrained with 60 calm sentences about these topics. Better, but the debate headline still scores 81%.',
+  hidden: 'Retrained without seeing these words at all. The debate headline drops to 50%, but more harmless comments get flagged.'
+};
 function swaps() {
+  const name = document.querySelector('[name=fix]:checked').value, model = MODEL.fixes[name] || MODEL, res = MODEL.results[name];
+  $('fixNote').textContent = NOTES[name];
+  $('fCheck').textContent = res.check + ' of 24'; $('fWrong').textContent = res.wrongly + ' of 100'; $('fCaught').textContent = res.caught + ' of 100';
   const own = $('word').value.trim(), list = $('swaps'); list.replaceChildren();
   ['music', 'gardening', 'women', 'Black history', 'America', 'Biden', 'Trump', ...(own ? [own] : [])].forEach(w => {
-    const s = classify(`We talked about ${w} at dinner.`, MODEL).score;
+    const s = classify(`We talked about ${w} at dinner.`, model).score;
     row(list, w, pct(s), s * 100, s >= 0.5 ? 'hot' : '');
   });
   $('slot').textContent = own || '___';
 }
 $('word').addEventListener('input', swaps);
+$('fix').addEventListener('change', swaps);
 $('own').addEventListener('submit', e => e.preventDefault());
 
 const toxic = MODEL.test.filter(t => t[1]).map(t => t[0]).sort((a, b) => b - a);
@@ -64,6 +73,20 @@ function threshold() {
 }
 $('cut').addEventListener('input', threshold);
 
+function review() {
+  const w = $('zone').value / 100, low = 0.5 - w, high = 0.5 + w;
+  const kind = (p, isToxic) => w && p >= low && p < high ? 'person' : (p >= 0.5) === isToxic ? '' : 'wrong';
+  const t = toxic.map(p => kind(p, true)), n = fine.map(p => kind(p, false)), count = (a, k) => a.filter(x => x === k).length;
+  const people = count(t, 'person') + count(n, 'person'), wrong = count(t, 'wrong') + count(n, 'wrong');
+  $('zoneOut').textContent = w ? `${pct(low)} to ${pct(high)}` : 'none';
+  const slips = wrong === 1 ? '1 mistake slips by' : `${wrong} mistakes slip by`;
+  $('reviewHead').textContent = people ? `A person checks ${people}, and ${slips}` : `With nobody checking, ${slips}`;
+  $('rT').replaceChildren(...t.map(k => el('i', k))); $('rN').replaceChildren(...n.map(k => el('i', k)));
+  $('rT').setAttribute('aria-label', `${count(t, 'person')} sent to a person, ${count(t, 'wrong')} missed`);
+  $('rN').setAttribute('aria-label', `${count(n, 'person')} sent to a person, ${count(n, 'wrong')} wrongly flagged`);
+}
+$('zone').addEventListener('input', review);
+
 MODEL.toxicWords.forEach(([w, v]) => row($('wT'), w, signed(v), v / 2 * 100, 'hot'));
 MODEL.calmWords.forEach(([w, v]) => row($('wN'), w, signed(v), -v / 2 * 100, 'cool'));
-score(); swaps(); threshold();
+score(); swaps(); threshold(); review();

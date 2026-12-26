@@ -2,7 +2,7 @@
 
 **A small moderation model you can question.**
 
-It scores comments for toxicity, shows which words drove each score, and measures where it goes wrong. The most useful result is a failure: it learned that US politics is toxic.
+It scores comments for toxicity, shows which words drove each score, measures where it goes wrong, and tests two ways to fix it. The most useful result is a failure: it learned that US politics is toxic.
 
 **[Try it live](https://kaderyetto55.github.io/toxic-content-classifier/)**
 
@@ -33,7 +33,7 @@ Used on a real platform, this would silence ordinary political speech and penali
 
 ## Results
 
-On 200 comments held back from training: **83% accuracy**. For the toxic class, precision is 0.87, recall 0.78 and F1 0.82.
+On 200 comments held back from training: **83% accuracy**. Across 25 different splits of the data the average is also 83%, ranging from 80% to 88%. For the toxic class, precision is 0.87, recall 0.78 and F1 0.82.
 
 | | Left alone | Flagged |
 | --- | --- | --- |
@@ -41,6 +41,24 @@ On 200 comments held back from training: **83% accuracy**. For the toxic class, 
 | **Labeled toxic** | 22 | 78 |
 
 Where the line sits is a policy choice. Flagging at 40% instead of 50% catches 95 toxic comments instead of 78, but wrongly flags 52 harmless ones instead of 12.
+
+## Two fixes, and what they cost
+
+I retrained the model in two ways, then checked each version on 24 neutral sentences about politics, America and Black history. None of them should be flagged.
+
+| Version | Neutral sentences flagged (of 24) | Harmless comments flagged (of 100) | Toxic comments caught (of 100) | Debate headline |
+| --- | --- | --- | --- | --- |
+| As trained | 19 | 12 | 78 | 91% |
+| Add 60 neutral examples | 10 | 12 | 74 | 81% |
+| Hide the topic words | 7 | 25 | 79 | 50% |
+
+Adding examples is the gentler fix: it halves the false alarms and misses 4 more toxic comments. Hiding the words does more for the bias but flags twice as many harmless comments. Most of those extra mistakes are on comments that never mention these topics, so hiding words has side effects well beyond the words themselves.
+
+The check sentences use different wording from the added examples but share some topics, so treat that result as optimistic.
+
+## Leave the close calls to a person
+
+The model is least reliable near 50%. If it decides only the clear cases and a person checks everything from 40% to 60%, mistakes on the 200 test comments fall from 34 to 7. The cost is that the person reads 100 of them. The page has a slider for this trade-off.
 
 ## Open the web page
 
@@ -56,11 +74,12 @@ python 03_train_model.py
 python 04_evaluate_model.py
 python 05_top_words.py
 python 06_measure_bias.py
-python 07_export_web.py
+python 07_fix_bias.py
+python 08_export_web.py
 node --test
 ```
 
-`node --test` (Node 20 or later) checks that the browser gives the same score as Python on all 1,000 comments.
+`node --test` (Node 20 or later) checks that the browser gives the same score as Python on all 1,000 comments, for all three versions of the model.
 
 ## How it works
 
@@ -77,7 +96,8 @@ I chose a simple model because each decision can be traced to words. A reviewer 
 - It is unsure about many ordinary sentences, which land close to 50%.
 - The data is half toxic by design. On a real platform most comments are harmless, so a larger share of its flags would be wrong.
 - "Toxic" here means what Surge AI's annotators personally found toxic, not a written policy.
-- The bias is measured, not fixed. Next step: add neutral political comments and run the swap test again.
+- Neither bias fix is good enough. A real one needs many more real, neutral comments about these topics.
+- The review zone assumes the person always gets it right.
 
 ## Content note
 

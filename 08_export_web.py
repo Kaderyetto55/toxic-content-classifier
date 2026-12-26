@@ -1,5 +1,5 @@
 """
-Stage 7: Export the trained model for the web page in docs/.
+Stage 8: Export the trained model for the web page in docs/.
 
 Logistic regression is only a list of weights, so the browser can run the
 real model with no server. We export the vocabulary (IDF and weight per
@@ -40,6 +40,19 @@ data = {
     "calmWords": [[mask(names[i]), round(float(weights[i]), 2)] for i in order[:10]],
     "test": [[round(float(p), 4), int(y)] for p, y in zip(probs, y_test)],
 }
+
+# The two retrained versions from Stage 7, so the page can compare them.
+with open("bias_fix.json") as f:
+    fix = json.load(f)
+fixed = {name: joblib.load(f"fix_{name}.joblib") for name in ("neutral", "hidden")}
+data["results"] = fix["results"]
+data["fixes"] = {
+    name: {"intercept": round(float(m.intercept_[0]), 6), "stop": data["stop"],
+           "terms": {n: [round(float(i), 5), round(float(w), 5)]
+                     for n, i, w in zip(v.get_feature_names_out(), v.idf_, m.coef_[0])}}
+    for name, (v, m) in fixed.items()}
+data["fixes"]["hidden"]["hide"] = fix["hidden_words"]
+
 with open("docs/model.js", "w") as f:
     f.write("var MODEL=" + json.dumps(data, separators=(",", ":")) + ";\n"
             "if(typeof module!=='undefined')module.exports=MODEL;\n")
@@ -47,6 +60,10 @@ with open("docs/model.js", "w") as f:
 # Python's own scores for every comment, so test/ can prove the browser agrees.
 df = pd.read_csv("data/toxicity_en.csv")
 with open("test/expected.json", "w") as f:
-    json.dump([round(float(p), 5) for p in
-               model.predict_proba(vectorizer.transform(df["text"]))[:, 1]], f)
+    def scores(v, m, texts):
+        return [round(float(p), 5) for p in m.predict_proba(v.transform(texts))[:, 1]]
+    hidden = df["text"].str.replace(fix["hidden_words"], " ", case=False, regex=True)
+    json.dump({"original": scores(vectorizer, model, df["text"]),
+               "neutral": scores(*fixed["neutral"], df["text"]),
+               "hidden": scores(*fixed["hidden"], hidden)}, f)
 print("Wrote docs/model.js and test/expected.json")

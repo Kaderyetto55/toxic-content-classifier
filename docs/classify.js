@@ -2,6 +2,7 @@
 // add two-word phrases, weigh by TF-IDF, normalise, then logistic regression.
 function classify(text, model) {
   const stop = classify.stop || (classify.stop = new Set(model.stop));
+  if (model.hide) text = text.replace(new RegExp(model.hide, 'gi'), ' ');
   const words = (text.toLowerCase().match(/[\p{L}\p{N}_]{2,}/gu) || []).filter(w => !stop.has(w));
   const found = new Map();
   const add = (term, at) => {

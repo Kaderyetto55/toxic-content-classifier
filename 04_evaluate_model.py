@@ -54,3 +54,18 @@ for idx in list(misclassified.index)[:3]:
     predicted = "Toxic" if mis_preds[idx] == 1 else "Not Toxic"
     print(f"\nActual: {actual} | Predicted: {predicted}")
     print(f"Text: {misclassified[idx][:150]}")
+
+# One 80/20 split can be lucky. Repeat it 25 times with different splits
+# (retraining each time) to see how far the accuracy moves.
+print("\n=== Accuracy across 25 different splits ===")
+from sklearn.model_selection import RepeatedStratifiedKFold, cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.base import clone
+
+everything = pd.read_csv("data/toxicity_en.csv").drop_duplicates()
+scores = cross_val_score(
+    make_pipeline(clone(vectorizer), clone(model)),
+    everything["text"], (everything["is_toxic"] == "Toxic").astype(int),
+    cv=RepeatedStratifiedKFold(n_splits=5, n_repeats=5, random_state=0),
+)
+print(f"Average {scores.mean():.1%}, lowest {scores.min():.1%}, highest {scores.max():.1%}")

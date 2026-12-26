@@ -6,3 +6,4 @@ __pycache__/
 X_*.csv
 y_*.csv
 word_weights.csv
+bias_fix.json

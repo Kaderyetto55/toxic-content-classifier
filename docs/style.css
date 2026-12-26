@@ -48,16 +48,29 @@ h2{font-size:28px;font-weight:600}h3{font-size:17px;font-weight:650}
 .burn div{background:var(--panel2);position:relative}
 .burn i{display:block;height:34px;background:var(--tandark);min-width:2px}
 .burn .hot i{background:var(--bad)}.burn .hot span:last-child{color:var(--bad)}.burn .cool i{background:var(--good)}
+#swap dl{margin-top:30px}#swap dd{font-size:28px}
 #swaps div::after{content:'';position:absolute;left:50%;inset-block:0;border-left:1px solid var(--text)}
+#fix{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#fix legend{color:var(--muted);padding:0;margin-bottom:8px}
+#fix label{position:relative;cursor:pointer}
+#fix input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+#fix span{display:block;border:1px solid var(--tandark);padding:9px 16px}
+#fix label:hover span{border-color:var(--tanlight)}
+#fix input:checked+span{background:var(--tan);border-color:var(--tan);color:#000;font-weight:650}
+#fix input:focus-visible+span{outline:3px solid var(--tanlight);outline-offset:2px}
+#fixNote{margin:16px 0 24px;max-width:66ch;min-height:3.1em}
 #own{display:flex;align-items:center;gap:14px;margin:26px 0 12px}
 #word{padding:8px 10px;width:200px}
 .slider{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:44px 0 36px;max-width:640px;font-size:20px}
-.slider output{font-weight:650;color:var(--tanlight)}
+.slider output{white-space:nowrap;font-weight:650;color:var(--tanlight)}
 .slider input{grid-column:1/-1;width:100%;accent-color:var(--tan);height:28px;margin:0;cursor:pointer}
 .grids{display:grid;grid-template-columns:1fr 1fr;gap:28px 5vw}
 .grid{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:12px}
 .grid i{aspect-ratio:1;background:var(--tan)}.grid i.wrong{background:none;border:2px solid var(--bad)}
-.key{display:flex;gap:26px;margin-top:18px}
+.grid i.person{background:repeating-linear-gradient(135deg,var(--tandark) 0 2px,#000 2px 5px)}
+.key .person{background:repeating-linear-gradient(135deg,var(--tandark) 0 2px,#000 2px 5px)}
+#review .hint{margin-top:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:18px}
 .key i{display:inline-block;width:12px;height:12px;margin-right:8px;background:var(--tan)}.key .wrong{background:none;border:2px solid var(--bad)}
 dl{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 dl div{background:var(--card);color:#000;border:2px solid var(--tan);padding:16px 20px;display:flex;flex-direction:column-reverse;justify-content:flex-end}

@@ -17,10 +17,11 @@ function firstColumn(csv) {
   return rows.slice(1);
 }
 
-test('browser scores match scikit-learn on all 1,000 comments', () => {
+const versions = { original: model, ...model.fixes };
+for (const name of Object.keys(versions)) test(`browser scores match scikit-learn on all 1,000 comments: ${name}`, () => {
   const texts = firstColumn(fs.readFileSync(path.join(__dirname, '../data/toxicity_en.csv'), 'utf8'));
-  assert.equal(texts.length, expected.length);
-  texts.forEach((t, i) => assert.ok(Math.abs(classify(t, model).score - expected[i]) < 0.001, `row ${i}`));
+  assert.equal(texts.length, expected[name].length);
+  texts.forEach((t, i) => assert.ok(Math.abs(classify(t, versions[name]).score - expected[name][i]) < 0.001, `row ${i}`));
 });
 test('text with no known words does not crash', () => {
   assert.ok(Math.abs(classify('', model).score - 0.484) < 0.001);
