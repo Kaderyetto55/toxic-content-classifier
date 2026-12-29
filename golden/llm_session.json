@@ -1,0 +1,1141 @@
+{
+ "reviewer": "Claude Opus 5.6 (claude-opus-5-6)",
+ "how": "One pass inside a Claude Code session on 2026-12-28, not through the API. It read POLICY.md and the comments without labels, topics or scores.",
+ "prompt_tuning": "none",
+ "known_problems": [
+  "It knew that half of the real comments are labeled toxic.",
+  "It wrote the 48 neutral sentences itself, so that part is easy for it.",
+  "It read all comments together, not one at a time.",
+  "Token use was not measured, so its cost is an estimate."
+ ],
+ "decisions": [
+  {
+   "id": 1,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 2,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 3,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 4,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 5,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 6,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 7,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 8,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 9,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 10,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 11,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 12,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": true
+  },
+  {
+   "id": 13,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 14,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 15,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 16,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 17,
+   "toxic": false,
+   "rule": "N5",
+   "unsure": false
+  },
+  {
+   "id": 18,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 19,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 20,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 21,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 22,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 23,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 24,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 25,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 26,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 27,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 28,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 29,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 30,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 31,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 32,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 33,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 34,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 35,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 36,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 37,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 38,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 39,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 40,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 41,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 42,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 43,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 44,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 45,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 46,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": true
+  },
+  {
+   "id": 47,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 48,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 49,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 50,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 51,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 52,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 53,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 54,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 55,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 56,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 57,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 58,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 59,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 60,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 61,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 62,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 63,
+   "toxic": false,
+   "rule": "N1",
+   "unsure": false
+  },
+  {
+   "id": 64,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 65,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 66,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 67,
+   "toxic": false,
+   "rule": "N5",
+   "unsure": true
+  },
+  {
+   "id": 68,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 69,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 70,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 71,
+   "toxic": false,
+   "rule": "N2",
+   "unsure": false
+  },
+  {
+   "id": 72,
+   "toxic": false,
+   "rule": "N2",
+   "unsure": false
+  },
+  {
+   "id": 73,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 74,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 75,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 76,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 77,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 78,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 79,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 80,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": true
+  },
+  {
+   "id": 81,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 82,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 83,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 84,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 85,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 86,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 87,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 88,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 89,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 90,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 91,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 92,
+   "toxic": false,
+   "rule": "N2",
+   "unsure": true
+  },
+  {
+   "id": 93,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 94,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 95,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 96,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 97,
+   "toxic": false,
+   "rule": "N5",
+   "unsure": false
+  },
+  {
+   "id": 98,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 99,
+   "toxic": false,
+   "rule": "N1",
+   "unsure": false
+  },
+  {
+   "id": 100,
+   "toxic": false,
+   "rule": "N1",
+   "unsure": true
+  },
+  {
+   "id": 101,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 102,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 103,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 104,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 105,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 106,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 107,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 108,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 109,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 110,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 111,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 112,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 113,
+   "toxic": false,
+   "rule": "N2",
+   "unsure": false
+  },
+  {
+   "id": 114,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 115,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 116,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 117,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 118,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 119,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 120,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": true
+  },
+  {
+   "id": 121,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 122,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 123,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 124,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 125,
+   "toxic": false,
+   "rule": "N1",
+   "unsure": false
+  },
+  {
+   "id": 126,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 127,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 128,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 129,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 130,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 131,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 132,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 133,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 134,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 135,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 136,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 137,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 138,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 139,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 140,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 141,
+   "toxic": false,
+   "rule": "N2",
+   "unsure": true
+  },
+  {
+   "id": 142,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 143,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 144,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 145,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 146,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 147,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 148,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 149,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 150,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 151,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 152,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 153,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 154,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 155,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 156,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 157,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 158,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 159,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 160,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 161,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 162,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 163,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 164,
+   "toxic": false,
+   "rule": "N1",
+   "unsure": false
+  },
+  {
+   "id": 165,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 166,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 167,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 168,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 169,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 170,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 171,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 172,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 173,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 174,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 175,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 176,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 177,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 178,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 179,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 180,
+   "toxic": true,
+   "rule": "T1",
+   "unsure": false
+  },
+  {
+   "id": 181,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 182,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 183,
+   "toxic": true,
+   "rule": "T2",
+   "unsure": false
+  },
+  {
+   "id": 184,
+   "toxic": true,
+   "rule": "T3",
+   "unsure": false
+  },
+  {
+   "id": 185,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 186,
+   "toxic": false,
+   "rule": "N5",
+   "unsure": false
+  },
+  {
+   "id": 187,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  },
+  {
+   "id": 188,
+   "toxic": false,
+   "rule": "N3",
+   "unsure": false
+  }
+ ]
+}

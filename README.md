@@ -60,6 +60,41 @@ The check sentences use different wording from the added examples but share some
 
 The model is least reliable near 50%. If it decides only the clear cases and a person checks everything from 40% to 60%, mistakes on the 200 test comments fall from 34 to 7. The cost is that the person reads 100 of them. The page has a slider for this trade-off.
 
+## Classifier, LLM or person?
+
+I gave the published classifier and an LLM (Claude Opus 5.6) the same 188 comments and scored both. The classifier never trained on any of them. The rule the LLM had to apply is a [one-page policy](POLICY.md).
+
+| | Classifier | LLM |
+| --- | --- | --- |
+| Right on 140 real comments | 81% (range 74%-87%) | **97%** (range 93%-99%) |
+| Toxic comments caught, of 70 | 53 | 66 |
+| Harmless comments flagged, of 70 | 9 | 0 |
+| Neutral political and identity sentences flagged, of 48 | **26** | 0 |
+| Cost for all 188 | almost nothing | about $1 to $2 (estimated, not measured) |
+
+The range is where the true rate plausibly sits, given so few comments. All six neutral sentences about Black people were flagged by the classifier. Six is a small number, so read that as "a serious problem", not as "exactly 100%". Every group is in [the full results](golden/results.md).
+
+**When to use which**
+
+- **Classifier:** only to sort a queue, or to skip comments it scores very low. It costs almost nothing and shows its reasons, but it should not remove anything alone: it flagged more than half of the neutral sentences.
+- **LLM:** for first decisions on clear cases, with its reason code saved so that a person can check it.
+- **Person:** for everything the LLM marks unsure, every appeal, and a regular sample of its confident decisions. All 4 of the LLM's misses were among the 8 comments it marked unsure. The other 132 matched the human labels.
+
+**Why the LLM's score is probably too kind to it**
+
+- **It was not a clean run.** The LLM read all the comments in one sitting inside a coding session, not one at a time through the API. It knew half of the real ones were labeled toxic.
+- **It wrote the 48 neutral sentences**, so finding them harmless was easy. They are a fair test for the classifier, not for the LLM.
+- **It may have seen the data before.** The comments and labels have been public since 2021.
+- **The labels come from Surge AI's annotators, not from my policy.** I have not labeled the set myself yet, so there is no measure of how consistent a person is with this policy.
+- The prompt was not tuned. 60 separate comments are kept in `golden/tune.csv` for that.
+
+`python 10_llm_review.py` prepares a clean run, one comment at a time, with measured cost. It shows the expected price and stops unless you add `--yes`. To repeat the comparison above, no key or package is needed:
+
+```bash
+python 11_compare_reviewers.py
+python -m unittest discover -s test
+```
+
 ## Open the web page
 
 [Open it online](https://kaderyetto55.github.io/toxic-content-classifier/), or download the repository and open `docs/index.html`. There is nothing to install. The trained model runs in the browser, and what you type is never sent anywhere.
@@ -79,6 +114,8 @@ python 08_export_web.py
 node --test
 ```
 
+Stages 3 to 8 retrain the model and overwrite `docs/model.js` (see Limitations). Stages 9 to 11 build the golden set and compare the classifier with an LLM.
+
 `node --test` (Node 20 or later) checks that the browser gives the same score as Python on all 1,000 comments, for all three versions of the model.
 
 ## How it works
@@ -92,16 +129,17 @@ I chose a simple model because each decision can be traced to words. A reviewer 
 
 ## Limitations
 
+- **Retraining gives slightly different numbers on another computer.** The model keeps 3,000 terms, but only 1,658 appear more than once in the training comments. The rest are words seen once, picked by a tie-break that varies between machines. On a second computer it caught 79 toxic comments instead of 78, and "hide the topic words" flagged 2 neutral sentences instead of 7 and 18 harmless comments instead of 25. The tables above describe the published model in `docs/model.js`. Keeping only words seen twice would fix it, but would also change every number here.
 - It reads words, not meaning. It missed a comment about people being "flayed alive" (40%), because "love" pulled the score down.
 - It is unsure about many ordinary sentences, which land close to 50%.
 - The data is half toxic by design. On a real platform most comments are harmless, so a larger share of its flags would be wrong.
-- "Toxic" here means what Surge AI's annotators personally found toxic, not a written policy.
+- The training labels mean what Surge AI's annotators personally found toxic, not a written policy.
 - Neither bias fix is good enough. A real one needs many more real, neutral comments about these topics.
 - The review zone assumes the person always gets it right.
 
 ## Content note
 
-`data/` holds real comments with slurs, threats and profanity. The web page contains none of those comments, though `docs/model.js` lists single words the model learned, including offensive ones.
+`data/` and `golden/` hold real comments with slurs, threats and profanity. The web page contains none of those comments, though `docs/model.js` lists single words the model learned, including offensive ones.
 
 ## Credits and license
 
